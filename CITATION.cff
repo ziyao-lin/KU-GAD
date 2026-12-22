@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use KU-GAD in your research, please cite the following paper."
+title: "KU-GAD"
+type: software
+authors:
+  - family-names: Lin
+    given-names: Ziyao
+  - family-names: Li
+    given-names: Gaichao
+  - family-names: Chen
+    given-names: Jinsong
+  - family-names: He
+    given-names: Kun
+repository-code: "https://github.com/Sen-Yao/KU-GAD"
+preferred-citation:
+  type: conference-paper
+  title: "KU-GAD: Rethinking Semi-Supervised Graph Anomaly Detection with Known–Unlabeled Discrimination"
+  authors:
+    - family-names: Lin
+      given-names: Ziyao
+    - family-names: Li
+      given-names: Gaichao
+    - family-names: Chen
+      given-names: Jinsong
+    - family-names: He
+      given-names: Kun
+  conference:
+    name: "International Conference on Learning Representations (ICLR 2027)"
+  year: 2027
+  notes: "Accepted."
