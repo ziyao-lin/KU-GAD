@@ -2,7 +2,7 @@
 
 <p align="center"><strong>基于已知—未标注判别的半监督图异常检测</strong></p>
 <p align="center">
-  林子垚 · 李改朝 · 陈劲松 · 何琨
+  林子垚 · 李改潮 · 陈劲松 · 何琨
 </p>
 <p align="center">
   华中科技大学 · 华中师范大学<br>
