@@ -11,10 +11,13 @@
 <p align="center">
   <a href="https://github.com/Sen-Yao/KU-GAD/stargazers"><img src="https://img.shields.io/github/stars/Sen-Yao/KU-GAD?style=flat&logo=github" alt="GitHub 星标"></a>
   <a href="https://github.com/Sen-Yao/KU-GAD/forks"><img src="https://img.shields.io/github/forks/Sen-Yao/KU-GAD?style=flat&logo=github" alt="GitHub Fork 数"></a>
+  <a href="https://arxiv.org/abs/2612.36355"><img src="https://img.shields.io/badge/arXiv-2612.36355-b31b1b.svg?logo=arxiv" alt="arXiv:2612.36355"></a>
   <img src="https://img.shields.io/badge/ICLR-2027-6754B3" alt="ICLR 2027">
   <img src="https://img.shields.io/badge/Code-in%20preparation-blue" alt="代码正在准备">
 </p>
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.36355">论文</a> · <a href="https://arxiv.org/pdf/2612.36355">PDF</a>
+  &nbsp; | &nbsp;
   <a href="README.md">English</a> · <strong>简体中文</strong>
   &nbsp; | &nbsp;
   <a href="#研究概述">研究概述</a> · <a href="#实验结果">实验结果</a> · <a href="#引用">引用</a>
@@ -22,7 +25,7 @@
 
 ---
 
-本仓库为 **KU-GAD: Rethinking Semi-Supervised Graph Anomaly Detection with Known–Unlabeled Discrimination** 的官方项目仓库。论文已被 ICLR 2027 接收。预印本链接及可复现的代码实现将在准备完成后更新至此。
+本仓库为 **KU-GAD: Rethinking Semi-Supervised Graph Anomaly Detection with Known–Unlabeled Discrimination** 的官方项目仓库。论文已被 ICLR 2027 接收。[arXiv 预印本](https://arxiv.org/abs/2612.36355) 已正式公开。可复现的代码实现及实验配置正在整理，后续发布。
 
 ## 研究概述
 
@@ -67,7 +70,8 @@ KU-GAD 包含三个核心设计：
 
 ## 发布计划
 
-- **论文：** 预印本链接待更新。
+- **论文：** [arXiv:2612.36355](https://arxiv.org/abs/2612.36355) · [PDF](https://arxiv.org/pdf/2612.36355)。
+- **2026-12-23：** arXiv v1 正式公开。
 - **代码及实验配置：** 正在整理，后续公开。
 - **复现说明：** 将随代码发布环境配置、数据准备与评估说明。
 
@@ -75,14 +79,17 @@ KU-GAD 包含三个核心设计：
 
 ## 引用
 
-如果 KU-GAD 对你的研究有所帮助，欢迎引用我们的论文。正式出版信息发布后将更新引用信息。
+如果 KU-GAD 对你的研究有所帮助，欢迎引用目前已公开的 arXiv 预印本。论文已被 ICLR 2027 接收，正式会议论文集信息发布后将更新引用。
 
 ```bibtex
-@inproceedings{lin2027kugad,
-  title     = {{KU-GAD}: Rethinking Semi-Supervised Graph Anomaly Detection with Known--Unlabeled Discrimination},
-  author    = {Lin, Ziyao and Li, Gaichao and Chen, Jinsong and He, Kun},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  note      = {Accepted}
+@misc{lin2026kugad,
+  title         = {{KU-GAD}: Rethinking Semi-Supervised Graph Anomaly Detection with Known--Unlabeled Discrimination},
+  author        = {Lin, Ziyao and Li, Gaichao and Chen, Jinsong and He, Kun},
+  year          = {2026},
+  eprint        = {2612.36355},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.36355},
+  note          = {Accepted at ICLR 2027}
 }
 ```

@@ -12,10 +12,13 @@
 <p align="center">
   <a href="https://github.com/Sen-Yao/KU-GAD/stargazers"><img src="https://img.shields.io/github/stars/Sen-Yao/KU-GAD?style=flat&logo=github" alt="GitHub stars"></a>
   <a href="https://github.com/Sen-Yao/KU-GAD/forks"><img src="https://img.shields.io/github/forks/Sen-Yao/KU-GAD?style=flat&logo=github" alt="GitHub forks"></a>
+  <a href="https://arxiv.org/abs/2612.36355"><img src="https://img.shields.io/badge/arXiv-2612.36355-b31b1b.svg?logo=arxiv" alt="arXiv:2612.36355"></a>
   <img src="https://img.shields.io/badge/ICLR-2027-6754B3" alt="ICLR 2027">
   <img src="https://img.shields.io/badge/Code-in%20preparation-blue" alt="Code in preparation">
 </p>
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.36355">Paper</a> · <a href="https://arxiv.org/pdf/2612.36355">PDF</a>
+  &nbsp; | &nbsp;
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
   &nbsp; | &nbsp;
   <a href="#overview">Overview</a> · <a href="#results">Results</a> · <a href="#citation">Citation</a>
@@ -23,7 +26,7 @@
 
 ---
 
-This is the official repository for **KU-GAD**. The paper has been accepted at the International Conference on Learning Representations (ICLR 2027). The preprint link and reproducible implementation will be added as they become available.
+This is the official repository for **KU-GAD**. The paper has been accepted at the International Conference on Learning Representations (ICLR 2027). The [preprint](https://arxiv.org/abs/2612.36355) is now available on arXiv. The reproducible implementation and experimental configurations are being prepared for public release.
 
 ## Overview
 
@@ -68,7 +71,8 @@ Values are percentages from Table 1 of the manuscript. The paper's baseline comp
 
 ## Availability
 
-- **Paper:** preprint link forthcoming.
+- **Paper:** [arXiv:2612.36355](https://arxiv.org/abs/2612.36355) · [PDF](https://arxiv.org/pdf/2612.36355).
+- **2026-12-23:** arXiv v1 publicly available.
 - **Code and configurations:** in preparation for public release.
 - **Reproduction:** environment, dataset preparation, and evaluation instructions will accompany the implementation.
 
@@ -76,14 +80,17 @@ If you find this work relevant, a star can help you follow future releases.
 
 ## Citation
 
-If KU-GAD is useful in your research, please consider citing our paper. The citation may be updated when the final proceedings metadata becomes available.
+If KU-GAD is useful in your research, please cite the available arXiv preprint. It was accepted at ICLR 2027; the proceedings citation will be updated when official publication metadata becomes available.
 
 ```bibtex
-@inproceedings{lin2027kugad,
-  title     = {{KU-GAD}: Rethinking Semi-Supervised Graph Anomaly Detection with Known--Unlabeled Discrimination},
-  author    = {Lin, Ziyao and Li, Gaichao and Chen, Jinsong and He, Kun},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  note      = {Accepted}
+@misc{lin2026kugad,
+  title         = {{KU-GAD}: Rethinking Semi-Supervised Graph Anomaly Detection with Known--Unlabeled Discrimination},
+  author        = {Lin, Ziyao and Li, Gaichao and Chen, Jinsong and He, Kun},
+  year          = {2026},
+  eprint        = {2612.36355},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.36355},
+  note          = {Accepted at ICLR 2027}
 }
 ```

@@ -13,7 +13,7 @@ authors:
     given-names: Kun
 repository-code: "https://github.com/Sen-Yao/KU-GAD"
 preferred-citation:
-  type: conference-paper
+  type: article
   title: "KU-GAD: Rethinking Semi-Supervised Graph Anomaly Detection with Known–Unlabeled Discrimination"
   authors:
     - family-names: Lin
@@ -24,7 +24,7 @@ preferred-citation:
       given-names: Jinsong
     - family-names: He
       given-names: Kun
-  conference:
-    name: "International Conference on Learning Representations (ICLR 2027)"
-  year: 2027
-  notes: "Accepted."
+  journal: "arXiv"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.36355"
+  notes: "arXiv:2612.36355 [cs.LG]. Accepted at ICLR 2027."
