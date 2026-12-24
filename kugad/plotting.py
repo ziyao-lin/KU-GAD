@@ -82,7 +82,7 @@ def plot_results(directories, destination):
             for row in rows
         ):
             fig.suptitle(
-                "Diagnostic / partial experiment — not paper replay", fontsize=10
+                "Diagnostic / partial experiment", fontsize=10
             )
         fig.savefig(destination / filename, dpi=200)
         plt.close(fig)

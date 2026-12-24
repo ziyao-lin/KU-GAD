@@ -58,7 +58,7 @@ def parser_for_cli():
     parser.add_argument("--no-input-calibration", action="store_true")
     parser.add_argument("--no-hop-calibration", action="store_true")
     parser.add_argument(
-        "--steps", type=int, help="Diagnostic step override; not paper replay"
+        "--steps", type=int, help="Training step override for diagnostic runs"
     )
     parser.add_argument(
         "--variant",
@@ -89,7 +89,7 @@ def parser_for_cli():
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Also save full structured results and audits",
+        help="Save detailed structured results",
     )
     parser.add_argument(
         "--progress",
@@ -319,10 +319,10 @@ def main(argv=None):
             flush=True,
         )
         if args.steps is not None:
-            print("Diagnostic step override: NOT a paper reproduction.", flush=True)
+            print(f"Diagnostic run | training steps: {args.steps}", flush=True)
         if args.experiment == "oracle":
             print(
-                "Outcome-aware Oracle diagnostic: NOT label-free detection.", flush=True
+                "Oracle experiment | outcome-aware control", flush=True
             )
         # Reserve the destination before training; an existing result is never overwritten.
         directory = output_directory(args)

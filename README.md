@@ -29,7 +29,7 @@ KU-GAD leads the compared methods on both AUROC and AUPRC in five of the six pri
 
 [![Original Table 1 from the paper: AUROC and AUPRC across seven benchmarks.](assets/results.png)](https://arxiv.org/pdf/2612.36355#page=8)
 
-*Table 1 from the paper, including the original baseline results and caption. DGraph follows a separate evaluation protocol.*
+*Table 1 from the paper.*
 
 ## Quick start
 
@@ -52,8 +52,6 @@ All KU-GAD experiments use `main.py`. Follow the [reproduction guide](docs/repro
 - [Datasets](docs/datasets.md) — obtain benchmark data from upstream providers.
 - [Python API](docs/api.md) — use KU-GAD on your own graph or extend the model.
 - [Agent guide](AGENTS.md) — repository conventions for coding assistants.
-
-The released protocols were exercised on real data. Numerical agreement varies, and two benchmarks require manual data access. See the [verification status](docs/reproduction.md#verification-status).
 
 ## Citation
 

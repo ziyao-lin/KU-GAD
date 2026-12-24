@@ -1,7 +1,7 @@
-"""Rebuild the historical Table 8 oracle diagnostics, not a deployable detector.
+"""Run the outcome-aware Oracle controls in Table 8.
 
-The strict experiment keeps held-out outcomes outside each fitting arm. Full-U
-is deliberately transductive and outcome-aware. Neither is model selection.
+The strict experiment holds out evaluation outcomes during fitting. Full-U
+fits and evaluates on the same U. These controls analyze detector behavior.
 """
 
 from __future__ import annotations
@@ -195,8 +195,7 @@ def run_oracle_split(
     folds = outer_folds(unlabeled, graph.dataset, seed)
     held_parts = [np.sort(fold) for fold in folds]
     train_parts = [np.setdiff1d(unlabeled, held) for held in held_parts]
-    # Recreate the legacy frozen five-fold C0 source with no outcome labels.
-    # It is regenerated, not claimed to be the original serialized artifacts.
+    # Regenerate the five-fold membership-only C0 baseline.
     c0 = np.full(len(tokens), np.nan, dtype=np.float32)
     baseline_records = []
     for train_u, held in track(
@@ -305,7 +304,7 @@ def run_oracle_split(
             raise RuntimeError("outer OOF scores do not cover U exactly")
         proxy = np.concatenate(proxy_parts)
         mask = np.isin(nodes, strict_idx)
-        # Aggregate scores first, never average five fold-wise AP values.
+        # Aggregate out-of-fold scores before computing AP.
         for layer in strict_layers:
             scores = {
                 slug: np.concatenate(values) for slug, values in parts[layer].items()
@@ -410,7 +409,7 @@ def run_oracle(
 ):
     if dataset not in PROFILES:
         raise ValueError(
-            "historical oracle supports Amazon, Photo, Elliptic, T-Finance"
+            "Table 8 Oracle supports Amazon, Photo, Elliptic, T-Finance"
         )
     if (
         not seeds
@@ -420,7 +419,7 @@ def run_oracle(
     ):
         raise ValueError("invalid oracle seeds or layers")
     prepare_dataset(dataset, data_root)
-    # Compute strict U_cross using ALL five splits even for a one-seed diagnostic.
+    # Compute strict U_cross over all five splits for a consistent evaluation population.
     strict_idx = None
     for seed in track(SEEDS, "Strict population splits"):
         graph = load_graph(data_root, dataset, seed, candidate_rate=0.15)

@@ -1,6 +1,6 @@
-"""Historical oracle intervention primitives (outcome-aware; not KU-GAD training).
+"""Outcome-aware Oracle intervention primitives for Table 8.
 
-The numerical controls are separate from ordinary known–unlabeled training.
+The controls use a separate path from membership-only detector training.
 """
 
 from __future__ import annotations

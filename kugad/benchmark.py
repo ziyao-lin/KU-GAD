@@ -82,7 +82,7 @@ class ExperimentConfig:
 
 
 def load_paper_config(dataset: str) -> ExperimentConfig:
-    """Read the frozen, dataset-specific paper profile."""
+    """Read the dataset-specific paper profile."""
     if dataset not in BENCHMARKS:
         raise ValueError(f"unsupported benchmark: {dataset}")
     path = ROOT / "configs" / f"{dataset}.json"
@@ -227,7 +227,7 @@ def run_graph(
 
 
 def run_demo(seed: int = 0, device: str = "cpu") -> dict:
-    """Tiny synthetic graph for installation checks, not a benchmark result."""
+    """Small synthetic graph for installation checks."""
     rng = np.random.default_rng(seed)
     num_nodes = 40
     with TemporaryDirectory() as directory:

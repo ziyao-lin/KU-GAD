@@ -48,8 +48,8 @@ class SelectorProfile:
     encode_batch_size: int = 8192
 
 
-# Stage 1 retained the historical per-dataset training profiles. They are NOT
-# the final main-table profiles. Stage 2 uses the unified profile below.
+# Stage 1 uses dataset-specific selection profiles; stage 2 uses the
+# unified checkpoint-selection profile below.
 HOP_PROFILES = {
     "amazon": SelectorProfile(36, 8192),
     "photo": SelectorProfile(32, 8192, 1e-3, 0.01),
@@ -70,7 +70,7 @@ class MembershipFold:
 
 
 def membership_folds(data: MembershipData) -> list[MembershipFold]:
-    """Historical deterministic five-fold split, independent K/U permutations."""
+    """Deterministic five-fold split with independent K/U permutations."""
     known = checked_node_indices(
         data.known, len(data.features), "K", minimum_count=FOLD_COUNT
     )
@@ -97,7 +97,7 @@ def membership_folds(data: MembershipData) -> list[MembershipFold]:
 
 
 def membership_auc(known_scores: np.ndarray, unlabeled_scores: np.ndarray) -> float:
-    """ROC-AUC ranking U above K. These binary targets are NOT anomaly labels."""
+    """ROC-AUC for K/U membership, ranking U above K."""
     targets = np.repeat([0, 1], [len(known_scores), len(unlabeled_scores)])
     return float(
         roc_auc_score(targets, np.concatenate([known_scores, unlabeled_scores]))

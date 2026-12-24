@@ -54,8 +54,7 @@ def build_hop_tokens(
     """Return tokens of shape (num_nodes, max_hop + 1, num_features).
 
     Features and adjacency can come from any graph loader. Reference indices
-    must identify verified normal nodes; the function cannot receive anomaly
-    labels. Hop zero is the calibrated input response, and later hops apply
+    identify verified normal nodes. Hop zero is the calibrated input response, and later hops apply
     propagation followed by reference calibration. The two switches allow
     independent calibration ablations.
     """

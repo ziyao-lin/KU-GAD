@@ -214,20 +214,18 @@ def write_report(result, args, directory):
     lines = [
         f"# KU-GAD — {dataset} / {experiment}",
         "",
-        "Completed run; not an independent certification of paper replay.",
-        "",
     ]
     diagnostic = args.steps is not None or args.permutation_index is not None
     if args.dataset == "synthetic":
-        lines += ["**Synthetic installation example; not a paper benchmark.**", ""]
+        lines += ["**Synthetic installation example.**", ""]
     elif diagnostic:
-        lines += ["**Diagnostic override — NOT a paper result.**", ""]
+        lines += ["**Diagnostic run with experiment overrides.**", ""]
     elif args.seed is not None:
-        lines += ["**Single split — not a five-seed paper mean.**", ""]
+        lines += ["**Single-split run.**", ""]
     if args.experiment == "oracle":
         lines += [
-            "**Outcome-aware Oracle diagnostic — not label-free detection.**",
-            "Strict and Full-U populations differ; Full-U deliberately fits and scores the same U.",
+            "**Outcome-aware Oracle control.**",
+            "Strict folds use held-out outcomes for evaluation; Full-U fits and evaluates on the same U.",
             "",
         ]
     if (
@@ -237,7 +235,7 @@ def write_report(result, args, directory):
         or args.no_input_calibration
         or args.no_hop_calibration
     ):
-        lines += ["**Custom configuration — not the default paper run.**", ""]
+        lines += ["**Custom configuration.**", ""]
     settings = {
         "Dataset": dataset,
         "Experiment": experiment,
@@ -272,7 +270,7 @@ def write_report(result, args, directory):
                 [{"Field": key, "Value": value} for key, value in result.items()]
             ),
             "",
-            "A matching shape does not prove exact file identity.",
+            "The profile match compares node count, adjacency entries and feature dimension.",
             "",
         ]
         write_csv(directory / "dataset.csv", [result])
@@ -281,7 +279,7 @@ def write_report(result, args, directory):
         lines += [
             "## Membership-only selection",
             "",
-            "Held-out K/U membership AUC, not anomaly AUROC. The selected candidate maximizes the mean over seeds and folds.",
+            "Selection maximizes held-out K/U membership AUC averaged over seeds and folds.",
             "",
             markdown_table(rows),
             "",
@@ -305,7 +303,7 @@ def write_report(result, args, directory):
         lines += [
             "## Results",
             "",
-            "Metrics use fractions (0–1), not percentages. SD is the sample standard deviation; — means unavailable.",
+            "Metrics are reported on a 0–1 scale. SD is the sample standard deviation; — means unavailable.",
             "",
             "Main and ablation AUPRC is trapezoidal; AP is step-wise average precision. Oracle Table 8 uses AP. pAUROC refers to FPR ≤ 0.05.",
             "",
@@ -355,8 +353,8 @@ def write_report(result, args, directory):
         if len(summaries) <= 10:
             print(markdown_table(readable))
     if args.json:
-        lines += ["Full structured result and scientific audits: result.json.", ""]
-    lines += ["See docs/reproduction.md for the protocol and verification limits.", ""]
+        lines += ["Detailed structured results: result.json.", ""]
+    lines += ["See docs/reproduction.md for experiment protocols and result interpretation.", ""]
     (directory / "report.md").write_text("\n".join(lines), encoding="utf-8")
     if args.prepare_only:
         print(

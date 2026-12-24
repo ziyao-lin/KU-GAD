@@ -18,7 +18,7 @@ def progress_scope(enabled: bool):
 
 
 def track(items: Iterable[T], description: str, *, total=None, leave=False):
-    """Iterate in the original order; never inspect labels or consume RNG."""
+    """Wrap iteration with a progress display while preserving order and RNG state."""
     if not _enabled.get():
         yield from items
         return

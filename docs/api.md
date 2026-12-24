@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reproduction](reproduction.md) · [Datasets](datasets.md)
 
-The core components accept NumPy arrays, SciPy sparse graphs and PyTorch modules. Your own graph does not need to follow the benchmark file format.
+The core components accept NumPy arrays, SciPy sparse graphs and PyTorch modules. Pass your own graph directly to the core components.
 
 ## Use your own graph
 
@@ -39,7 +39,7 @@ scores, info = train_model(
 print(list(zip(unlabeled_indices[:5], scores[:5])))
 ```
 
-Scores follow the order of the supplied unlabeled indices; larger logits indicate a stronger unlabeled-like (anomaly) ranking. They are not calibrated anomaly probabilities. Select hop depth and training budget with the membership-only procedure or a justified fixed configuration. If outcome labels are available for evaluation, call `evaluate_scores` after scoring.
+Scores follow the order of the supplied unlabeled indices; larger logits indicate a stronger unlabeled-like (anomaly) ranking. Interpret them as ranking scores rather than probabilities. Select hop depth and training budget with the membership-only procedure or a justified fixed configuration. If outcome labels are available for evaluation, call `evaluate_scores` after scoring.
 
 ## Where to extend
 
@@ -56,7 +56,7 @@ Scores follow the order of the supplied unlabeled indices; larger logits indicat
 | [configs/](../configs/) | Paper hyperparameters; copy for new variants |
 | [cli.py](../kugad/cli.py) | Experiment command routing |
 | [reporting.py](../kugad/reporting.py) | Markdown and CSV outputs |
-| [progress.py](../kugad/progress.py), [plotting.py](../kugad/plotting.py) | Optional presentation, not model logic |
+| [progress.py](../kugad/progress.py), [plotting.py](../kugad/plotting.py) | Progress display and sensitivity plots |
 
 `KUGAD(projector, reader)` accepts interchangeable PyTorch modules. The projector returns a hop sequence for each node and the reader returns a scalar logit per node. The default `build_model` preserves the paper initialization.
 

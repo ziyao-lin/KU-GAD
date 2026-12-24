@@ -16,8 +16,8 @@ from .utils import checked_node_indices
 def evaluate_scores(labels: np.ndarray, scores: np.ndarray) -> dict[str, float]:
     """Evaluate binary outcome labels (0 normal, 1 anomaly).
 
-    The paper's AUPRC is trapezoidal PR-AUC. Stepwise Average Precision is
-    reported independently and must not be substituted for paper AUPRC.
+    The main benchmark uses trapezoidal PR-AUC. Stepwise average precision
+    is reported as a separate metric for the Oracle experiment.
     """
     labels = np.asarray(labels).reshape(-1)
     scores = np.asarray(scores, dtype=np.float64).reshape(-1)

@@ -29,7 +29,7 @@ Ziyao Lin<sup>1</sup> · Gaichao Li<sup>1</sup> · Jinsong Chen<sup>2,&#42;</sup
 
 [![原论文表 1：七个图异常检测基准上的 AUROC 与 AUPRC。](assets/results.png)](https://arxiv.org/pdf/2612.36355#page=8)
 
-*原论文表 1，保留完整的基线结果与表注。DGraph 采用独立的评估协议。*
+*原论文表 1。*
 
 ## 快速开始
 
@@ -52,8 +52,6 @@ KU-GAD 的各项实验均通过 `main.py` 运行。完整的主表复现、消�
 - [数据集](docs/datasets.md)：从原始提供者获取基准数据。
 - [Python API](docs/api.md)：在自己的图上使用 KU-GAD 或扩展模型。
 - [Agent 指南](AGENTS.md)：供 AI 编程助手参考的仓库规范。
-
-已使用真实数据运行发布的实验协议，但数值复现精度存在差异，且两个数据集需要手动获取。详见[复现验证说明](docs/reproduction.md#verification-status)。
 
 ## 引用
 
