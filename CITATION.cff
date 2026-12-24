@@ -11,7 +11,7 @@ authors:
     given-names: Jinsong
   - family-names: He
     given-names: Kun
-repository-code: "https://github.com/Sen-Yao/KU-GAD"
+repository-code: "https://github.com/ziyao-lin/KU-GAD"
 preferred-citation:
   type: article
   title: "KU-GAD: Rethinking Semi-Supervised Graph Anomaly Detection with Known–Unlabeled Discrimination"
