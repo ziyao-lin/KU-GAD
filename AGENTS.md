@@ -1,6 +1,6 @@
 # KU-GAD
 
-Read [README.md](README.md), [the reproduction guide](docs/reproduction.md), and [the API guide](docs/api.md).
+Read [README.md](README.md), [the reproduction guide](docs/reproduction.md), and [the extension section](docs/reproduction.md#extending-ku-gad).
 
 - Keep the reusable detector independent of benchmark acquisition and experiments. Use descriptive names, ordinary Python and small PyTorch modules.
 - Ordinary training and configuration selection consume K/U membership, not anomaly outcomes. Oracle controls belong exclusively in `kugad/experiments/`.

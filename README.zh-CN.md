@@ -6,51 +6,82 @@ Ziyao Lin<sup>1</sup> · Gaichao Li<sup>1</sup> · Jinsong Chen<sup>2,&#42;</sup
 
 <sup>1</sup> 华中科技大学 · <sup>2</sup> 华中师范大学 · <sup>&#42;</sup> 共同通讯作者
 
-**ICLR 2027**
-
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-256B76?style=flat)](https://arxiv.org/abs/2612.36355)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.36355-b31b1b?style=flat)](https://arxiv.org/abs/2612.36355)
+[![Release](https://img.shields.io/github/v/release/ziyao-lin/KU-GAD?style=flat)](https://github.com/ziyao-lin/KU-GAD/releases)
 [![GitHub stars](https://img.shields.io/github/stars/ziyao-lin/KU-GAD?style=flat)](https://github.com/ziyao-lin/KU-GAD/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat)](LICENSE)
 
-[论文](https://arxiv.org/abs/2612.36355) · [快速开始](#快速开始) · [实验复现](docs/reproduction.md) · [English](README.md)
+**[论文](https://arxiv.org/abs/2612.36355)** · **[快速开始](#快速开始)** · **[实验复现](docs/reproduction.md)** · [数据集](docs/datasets.md) · [English](README.md)
 
-## 从已知的正常中学习什么是异常
+## 从未标注总体中学习异常排序
 
-当一个网络中只有少量已确认的正常节点时，我们能否识别其中的异常行为？
-**KU-GAD 直接从未标注数据的总体分布中学习**，无需人为生成伪异常，也无需估计异常比例。
+当图中只有少量已确认的正常节点时，我们无法直接知道哪些节点是异常的。然而，未标注数据的总体分布仍蕴含异常信息。**KU-GAD 将这一分布信息转化为异常排序的直接监督信号。**
 
-![KU-GAD 方法框架：正常参考校准、多跳图响应、跳序列 Transformer 与已知—未标注判别。](assets/framework.png)
+![KU-GAD 方法框架：正常校准的多跳响应、跳序列读取器与已知—未标注目标。](assets/framework.png)
 
-在固定表示空间且正常参考具有代表性的条件下，最优已知—未标注判别函数与异常相对于正常的似然比具有一致的排序关系。KU-GAD 将这一理论洞见与正常参考校准、多尺度图信息的自适应融合相结合。
+*图 1：KU-GAD 方法框架。*
+
+### 总体分布视角
+
+令 $p_N$、$p_A$ 与 $p_U$ 分别表示正常、异常及未标注节点的密度，异常比例为 $0<\pi_A<1$。在固定图表示空间且正常参考具有代表性的条件下，总体最优平衡判别分数为
+
+$$
+s^*(z)=\log\frac{p_U(z)}{p_N(z)}
+=\log\left[(1-\pi_A)+\pi_A\frac{p_A(z)}{p_N(z)}\right].
+$$
+
+该函数与异常相对于正常的似然比具有一致的排序关系。KU-GAD 利用已知正常节点与未标注节点的分布差异学习异常排序，无需估计异常比例。
+
+框架通过三个核心设计实现这一原理：
+
+- **正常校准的图响应**：在不同传播尺度下，通过已知正常节点构建相对正常模式的表示。
+- **跳序列 Transformer**：自适应地聚合不同结构尺度的异常证据。
+- **已知—未标注判别**：直接利用总体成员关系学习异常评分，模型配置选择同样基于留出的成员关系。
 
 ## 实验结果
 
-在六个主要基准中，KU-GAD 在五个数据集上的 AUROC 与 AUPRC 均超过论文所比较的方法。Photo、Elliptic 和 T-Finance 上的 AUPRC 相比此前最佳报告值分别提升 **44.98、25.96 和 22.07 个百分点**。
+在六个主要基准中的 **五个数据集**上，KU-GAD 的 AUROC 与 AUPRC 均超过论文所比较的方法。Photo、Elliptic、T-Finance 和 Tolokers 的提升较为明显，尤其是 AUPRC；Questions 的提升相对有限，而 Amazon 为例外。采用独立评估协议的 DGraph 同样表现良好。
+
+<details open>
+<summary><b>表 1 · 七个图异常检测基准的完整对比结果</b></summary>
 
 [![原论文表 1：七个图异常检测基准上的 AUROC 与 AUPRC。](assets/results.png)](https://arxiv.org/pdf/2612.36355#page=8)
 
-*原论文表 1。*
+</details>
+
+### 正常参考的重要性
+
+敏感性实验研究了正常参考的代表性与样本预算。严重的正常样本选择偏差会损害异常排序，而增加参考预算通常能够提升检测性能。
+
+| [正常参考偏差 · 图 2](docs/reproduction.md#reference-bias-table-7-and-figure-2) | [正常参考预算 · 图 3](docs/reproduction.md#reference-budget-figure-3) |
+|:---:|:---:|
+| [![不同参考偏差下的 AUROC 变化。](assets/reference-bias.png)](assets/reference-bias.png) | [![六个基准的参考预算敏感性。](assets/reference-budget.png)](assets/reference-budget.png) |
+
+*原论文图 2 与图 3，点击查看大图。*
 
 ## 快速开始
 
-使用 [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html)：
+在论文基准中包含 7,535 个节点的真实推荐图 **Photo** 上体验 KU-GAD。
 
 ```bash
 git clone https://github.com/ziyao-lin/KU-GAD.git
 cd KU-GAD
 conda env create -f environment.yml
 conda activate kugad
-python main.py --dataset synthetic
+python main.py --dataset photo --seed 0
 ```
 
-示例可在 CPU 上运行，无需下载数据。若需选择特定的 PyTorch CPU/CUDA 版本，或不使用 Conda，请参阅[安装指南](docs/reproduction.md#1-install-and-check)。
+首次运行会从[基准数据提供者](docs/datasets.md)自动下载 Photo（约 17 MiB），在 CPU 上使用论文配置完成一个 split 的训练，在 `results/` 下生成 Markdown 报告及 CSV 结果。
+
+添加 `--device cuda:0` 可使用 GPU，省略 `--seed 0` 则运行论文的全部五个 split。其他安装方式见[环境指南](docs/reproduction.md#1-install-and-check)。
 
 ## 实验复现
 
-KU-GAD 的各项实验均通过 `main.py` 运行。完整的主表复现、消融、敏感性分析、选参实验命令和结果解读方式，请参阅[实验复现指南](docs/reproduction.md)。
+KU-GAD 的全部实验统一通过 `main.py` 运行。[论文实验复现指南](docs/reproduction.md#3-paper-to-code-index)逐一对应主表、消融实验、敏感性分析、配置选择与 Oracle 控制实验。
 
-- [数据集](docs/datasets.md)：从原始提供者获取基准数据。
-- [Python API](docs/api.md)：在自己的图上使用 KU-GAD 或扩展模型。
+- [数据集](docs/datasets.md)：数据获取、格式与授权。
+- [扩展 KU-GAD](docs/reproduction.md#extending-ku-gad)：自定义配置与可复用模块。
 - [Agent 指南](AGENTS.md)：供 AI 编程助手参考的仓库规范。
 
 ## 引用
@@ -69,4 +100,4 @@ KU-GAD 的各项实验均通过 `main.py` 运行。完整的主表复现、消�
 }
 ```
 
-代码使用 [MIT 许可证](LICENSE)，第三方数据集遵循各自授权条款。欢迎通过 [GitHub Issues](https://github.com/ziyao-lin/KU-GAD/issues) 提问或贡献。
+代码使用 [MIT 许可证](LICENSE)，欢迎通过 [GitHub Issues](https://github.com/ziyao-lin/KU-GAD/issues) 提问或贡献。

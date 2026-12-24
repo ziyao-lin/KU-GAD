@@ -1,6 +1,6 @@
 # Reproducing KU-GAD
 
-[Home](../README.md) · [Datasets](datasets.md) · [Python API](api.md)
+[Home](../README.md) · [Datasets](datasets.md) · [Extend KU-GAD](#extending-ku-gad)
 
 Follow the [experiment index](#3-paper-to-code-index) to find commands for
 the [paper](https://arxiv.org/abs/2612.36355). The guide also covers installation,
@@ -26,7 +26,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.4.1+cpu --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e . -c requirements.txt
-python main.py --dataset synthetic
+python main.py --dataset photo --seed 0
 ```
 
 For GPU or a different OS, choose the PyTorch 2.4.1 wheel that matches your
@@ -43,16 +43,10 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 python -m unittest discover -s tests -v
 ```
 
-The synthetic example is a CPU installation check using a generated graph.
-A seed-0 run prints a summary like this:
-
-```text
-KU-GAD | synthetic | main | cpu
-| Variant | AUROC | AUPRC |
-| --- | --- | --- |
-| demo | 0.544118 | 0.329296 |
-Results saved to results/.../report.md
-```
+The Photo example runs a real paper split on CPU and automatically acquires
+the benchmark from its distributor. It writes a Markdown report and CSVs.
+For an offline installation check with a generated graph, use
+`python main.py --dataset synthetic`.
 
 Use `--device cuda:0` for GPU experiments. A paper benchmark uses five
 splits; configuration selection and Oracle studies involve many more fits.
@@ -87,8 +81,8 @@ Select a paper item and follow its recipe for the listed datasets.
 | Table 8 — Oracle | Amazon, Photo, Elliptic, T-Finance | [Oracle](#oracle-table-8) |
 | Appendix D — label-free configuration | All seven | [Configuration selection](#configuration-selection-appendix-d) |
 
-Figure 1 describes the method; the [Python API](api.md) shows how to use
-its components on a custom graph. This repository implements KU-GAD;
+Figure 1 describes the method; [Extending KU-GAD](#extending-ku-gad) covers
+using its components on a custom graph. This repository implements KU-GAD;
 Table 1's competing baseline results come from the cited papers.
 
 ### Main results (Table 1)
@@ -303,7 +297,39 @@ python main.py --dataset photo --experiment ablation --variant no-propagation --
 For a research variant, copy a profile from `configs/` and pass
 `--config path/to/custom.json` to the main experiment. Select configurations
 using membership-only validation and reserve anomaly labels for evaluation.
-See [Python API](api.md) to replace components.
+See [Extending KU-GAD](#extending-ku-gad) to replace components.
+
+## Extending KU-GAD
+
+Copy a profile from [`configs/`](../configs) to change model settings, and
+use [`experiments/`](../kugad/experiments) for new experimental controls.
+For method changes, start with:
+
+| Module | Role |
+| --- | --- |
+| [calibration.py](../kugad/calibration.py) | Normal-relative statistics, propagation and hop tokens |
+| [model.py](../kugad/model.py) | Residual projector and hop-sequence Transformer |
+| [training.py](../kugad/training.py) | Known–unlabeled objective and optimization |
+
+The same components work with a custom NumPy float32 feature matrix `x`,
+SciPy sparse adjacency `adjacency`, verified-normal index array `known`
+and its unlabeled complement `unlabeled`:
+
+```python
+from kugad import build_hop_tokens, build_model, train_model
+
+tokens = build_hop_tokens(x, adjacency, known, max_hop=2)
+model = build_model(x.shape[1], tokens.shape[1], projector_dim=32, seed=0)
+scores, info = train_model(
+    model, tokens, known, unlabeled,
+    training_seed=0, steps=32, batch_size=4096, device="cpu",
+)
+```
+
+Scores follow the supplied unlabeled indices; larger logits indicate stronger
+anomaly ranking. For reproducible extensions, use membership-only selection
+for hop depth and training budget, then evaluate with `evaluate_scores`.
+`KUGAD(projector, reader)` accepts interchangeable PyTorch modules.
 
 ## Oracle protocol details
 

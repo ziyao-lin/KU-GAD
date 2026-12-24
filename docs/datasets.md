@@ -1,6 +1,6 @@
 # Datasets
 
-[Home](../README.md) · [Reproduction](reproduction.md) · [Python API](api.md)
+[Home](../README.md) · [Reproduction](reproduction.md) · [Extend KU-GAD](reproduction.md#extending-ku-gad)
 
 Obtain benchmark data from the providers below under their respective terms.
 This repository distributes code only; review the dataset terms before downloading.
