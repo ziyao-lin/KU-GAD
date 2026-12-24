@@ -10,7 +10,17 @@ benchmark coverage and limits on numerical agreement.
 
 ## 1. Install and check
 
-Use Python 3.10–3.12. On Linux with CPU only:
+The [quick start](../README.md#quick-start) uses Conda and
+[environment.yml](../environment.yml), which installs Python 3.12 and the
+dependencies pinned in [requirements.txt](../requirements.txt). Run it
+from the repository root. It uses the default PyTorch wheel for your
+platform; on Linux, that wheel may download substantial CUDA dependencies
+even for CPU use.
+
+For a smaller Linux CPU installation or explicit CUDA wheel selection, use
+a fresh environment and install PyTorch first. Without Conda, the tested
+Linux CPU setup is:
+
 
 ```bash
 git clone https://github.com/ziyao-lin/KU-GAD.git
@@ -24,7 +34,11 @@ python main.py --dataset synthetic
 
 For GPU or a different OS, choose the PyTorch 2.4.1 wheel that matches your
 platform and driver from the [PyTorch installation instructions](https://pytorch.org/get-started/previous-versions/),
-then execute the remaining installation commands. On Windows PowerShell,
+then execute the remaining installation commands. The same wheel-first
+approach works in a fresh Conda environment created with
+`conda create -n kugad python=3.12 pip -y` and
+`conda activate kugad`, instead of the venv setup commands.
+On Windows PowerShell,
 activate with `.venv\Scripts\Activate.ps1`. Check the installation:
 
 ```bash
