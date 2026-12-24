@@ -7,6 +7,7 @@ METRICS = ("auroc", "auprc_trapezoidal", "ap", "partial_auroc_fpr05")
 
 
 def write_csv(path: Path, rows: list[dict]):
+    """Write scalar rows with a stable union of their column names."""
     if not rows:
         return
     columns = list(dict.fromkeys(key for row in rows for key in row))
@@ -17,6 +18,7 @@ def write_csv(path: Path, rows: list[dict]):
 
 
 def summary_row(dataset, metrics, **context):
+    """Flatten mean and sample-SD metrics for one dataset and experimental arm."""
     row = {"dataset": dataset, **context}
     for key in METRICS:
         if key in metrics:
@@ -26,6 +28,7 @@ def summary_row(dataset, metrics, **context):
 
 
 def trial_row(dataset, trial, **context):
+    """Flatten one fitted split, keeping configuration and intervention metadata."""
     row = {"dataset": dataset, **context, "seed": trial["split_seed"]}
     for key in (
         "model_seed",
@@ -111,6 +114,7 @@ def display_value(value):
 
 
 def markdown_table(rows, columns=None):
+    """Render scalar rows as a Markdown table without changing stored precision."""
     if not rows:
         return ""
     columns = list(rows[0]) if columns is None else columns
@@ -155,6 +159,7 @@ def readable_summary(rows, *, oracle=False):
 
 
 def selection_tables(result):
+    """Flatten selector candidate means and per-seed, per-fold membership AUCs."""
     rows, folds = [], []
     for stage in ("hop", "checkpoint"):
         if stage not in result:
@@ -184,6 +189,7 @@ def selection_tables(result):
 
 
 def curve_rows(result):
+    """Convert sensitivity curve points to plotting-ready CSV rows."""
     rows = []
     for point in result.get("figure_data", []):
         if "beta" in point:
@@ -209,6 +215,7 @@ def curve_rows(result):
 
 
 def write_report(result, args, directory):
+    """Write readable and machine-readable summaries for a completed run."""
     dataset = result["dataset"]
     experiment = "prepare" if args.prepare_only else args.experiment
     lines = [
@@ -217,7 +224,7 @@ def write_report(result, args, directory):
     ]
     diagnostic = args.steps is not None or args.permutation_index is not None
     if args.dataset == "synthetic":
-        lines += ["**Synthetic installation example.**", ""]
+        lines += ["**Synthetic smoke test.**", ""]
     elif diagnostic:
         lines += ["**Diagnostic run with experiment overrides.**", ""]
     elif args.seed is not None:

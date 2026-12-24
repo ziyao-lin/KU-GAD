@@ -116,6 +116,7 @@ def _load_dgraphfin(
             or not np.equal(raw_labels, np.floor(raw_labels)).all()
         ):
             raise ValueError("DGraphFin labels must be finite integers")
+        # Background nodes participate in propagation and U, but not in binary metrics.
         target_mask = np.isin(raw_labels, np.asarray([0, 1], dtype=raw_labels.dtype))
         labels = np.full(len(raw_labels), -1, dtype=np.int64)
         labels[raw_labels == 0] = 0
@@ -213,6 +214,8 @@ def load_graph(
         if len(known_mask) != node_count or not np.isin(known_mask, [0, 1]).all():
             raise ValueError("KnownMask must be a binary mask aligned with the graph")
         split_pool = np.flatnonzero(known_mask).astype(np.int64)
+    # Sample a candidate prefix first, then keep only its verified normals.
+    # Preserve the shuffle order for nested reference-budget experiments.
     shuffled = split_pool.tolist()
     prior = random.getstate()
     try:

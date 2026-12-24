@@ -27,6 +27,7 @@ EXPERIMENTS = ("main", "selector", *VARIANTS, "oracle")
 
 
 def parser_for_cli():
+    """Define the shared CLI and experiment-specific options."""
     parser = argparse.ArgumentParser(
         description="KU-GAD: run a benchmark, reproduce a paper experiment, or try the CPU demo.",
         epilog="See docs/reproduction.md for paper table and figure recipes.",
@@ -108,6 +109,7 @@ def parser_for_cli():
 
 
 def validate(parser, args):
+    """Reject incompatible options before acquiring data or starting a run."""
     if args.seed is not None and args.seed < 0:
         parser.error("--seed must be non-negative")
     if args.steps is not None and args.steps < 1:
@@ -205,6 +207,7 @@ def validate(parser, args):
 
 
 def execute(args):
+    """Dispatch a validated request and aggregate main results over split seeds."""
     seeds = DEVELOPMENT_SEEDS if args.seed is None else (args.seed,)
     if args.prepare_only:
         prepare_dataset(args.dataset, args.data_root)
@@ -283,6 +286,7 @@ def execute(args):
 
 
 def output_directory(args):
+    """Reserve a fresh output directory, keeping previous results intact."""
     label = (
         "prepare"
         if args.prepare_only
@@ -302,6 +306,7 @@ def output_directory(args):
 
 
 def main(argv=None):
+    """Run one CLI request and write its report, or render saved sensitivity curves."""
     parser = parser_for_cli()
     args = parser.parse_args(argv)
     validate(parser, args)

@@ -10,6 +10,7 @@ _enabled = ContextVar("progress_enabled", default=False)
 
 @contextmanager
 def progress_scope(enabled: bool):
+    """Enable progress bars only within the current execution context."""
     token = _enabled.set(enabled)
     try:
         yield

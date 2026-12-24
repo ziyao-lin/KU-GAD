@@ -18,6 +18,7 @@ BETAS = (0.0, 0.5, 1.0, 2.0, 4.0)
 
 @dataclass(frozen=True)
 class ReferenceBiasPlan:
+    """Hold the evaluation set, standardized PC1 and shared noise fixed across beta."""
     reference_pool: np.ndarray
     evaluation_indices: np.ndarray
     standardized_pc1: np.ndarray
@@ -48,6 +49,7 @@ def prepare_reference_bias(graph: GraphData, seed: int) -> ReferenceBiasPlan:
     pca = PCA(n_components=1, svd_solver="auto", random_state=0)
     pca.fit(raw[reference_pool])
     direction = np.asarray(pca.components_[0], dtype=np.float64)
+    # Fix the arbitrary sign of PC1 so positive beta has a reproducible direction.
     if direction[int(np.argmax(np.abs(direction)))] < 0.0:
         direction = -direction
     # Compute the same matrix multiplication before taking the eligible rows.
@@ -79,6 +81,7 @@ def biased_reference(
     """Gumbel top-k without replacement; preserve the original selected order."""
     if beta not in BETAS:
         raise ValueError(f"reference bias beta must be one of {BETAS}")
+    # Share Gumbel noise across beta values; only the selection bias changes.
     keys = beta * plan.standardized_pc1 + plan.gumbel_noise
     chosen = np.argpartition(keys, -plan.reference_budget)[-plan.reference_budget :]
     chosen = chosen[np.argsort(keys[chosen])[::-1]]

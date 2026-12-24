@@ -27,6 +27,7 @@ def permutation_seed(dataset: str, split_seed: int, permutation_index: int) -> i
 def topology_permutation(
     dataset: str, split_seed: int, permutation_index: int, node_count: int
 ) -> np.ndarray:
+    """Generate a seeded non-identity node relabeling for the topology control."""
     node_count = checked_integer(node_count, "node_count", 1)
     rng = np.random.default_rng(
         permutation_seed(dataset, split_seed, permutation_index)

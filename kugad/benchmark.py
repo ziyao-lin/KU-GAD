@@ -139,7 +139,11 @@ def run_graph(
     evaluation_indices: np.ndarray | None = None,
     diagnostic: bool = False,
 ) -> dict:
-    """Run a loaded graph with the selected method configuration."""
+    """Build hop tokens, fit the detector, and evaluate a loaded graph.
+
+    Interventions can change the reader, active hops or evaluation subset.
+    Every fit uses graph K/U membership; only the metric stage joins outcomes.
+    """
     dataset = config.dataset
     paper_config = load_paper_config(dataset)
     if graph.dataset != dataset:
@@ -186,6 +190,7 @@ def run_graph(
         # Historical bias/budget score native U first, then select fixed U_eval.
         score_indices=graph.unlabeled_indices,
     )
+    # U is sorted, so subset node IDs can be mapped back to score positions.
     if not np.array_equal(scored_indices, graph.unlabeled_indices):
         positions = np.searchsorted(graph.unlabeled_indices, scored_indices)
         scores = scores[positions]
@@ -227,7 +232,7 @@ def run_graph(
 
 
 def run_demo(seed: int = 0, device: str = "cpu") -> dict:
-    """Small synthetic graph for installation checks."""
+    """Run a two-step synthetic smoke test without downloading benchmark data."""
     rng = np.random.default_rng(seed)
     num_nodes = 40
     with TemporaryDirectory() as directory:

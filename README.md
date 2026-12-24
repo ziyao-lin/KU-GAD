@@ -74,11 +74,11 @@ python main.py --dataset photo --seed 0
 
 The first run downloads Photo from its [benchmark distribution](docs/datasets.md) (about 17 MiB). It trains on CPU using the published configuration for one split and writes a Markdown report and CSV results to `results/`.
 
-To use a GPU, add `--device cuda:0`; omit `--seed 0` to run all five paper splits. For other installation options, see the [environment guide](docs/reproduction.md#1-install-and-check).
+To use a GPU, add `--device cuda:0`; omit `--seed 0` to run all five paper splits. For the full experimental workflow and alternative environment setups, see the [reproduction guide](docs/reproduction.md).
 
-## Reproduce the paper
+## Reproduction
 
-All KU-GAD experiments share the `main.py` entry point. The [reproduction guide](docs/reproduction.md#3-paper-to-code-index) maps every experimental table and figure to its command, covering the main benchmarks, ablations, sensitivity analyses, configuration selection and Oracle controls.
+All KU-GAD experiments share the `main.py` entry point. The [reproduction guide](docs/reproduction.md) maps every experimental table and figure to its command, covering the main benchmarks, ablations, sensitivity analyses, configuration selection and Oracle controls.
 
 - [Dataset sources](docs/datasets.md) — acquisition, formats and provider terms.
 - [Extend KU-GAD](docs/reproduction.md#extending-ku-gad) — custom configurations and reusable model components.

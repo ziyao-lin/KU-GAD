@@ -72,7 +72,13 @@ def train_model(
     score_indices: np.ndarray | None = None,
     checkpoint_callback: Callable[[int, KUGAD], None] | None = None,
 ) -> Tuple[np.ndarray, Dict[str, Any]]:
-    """Label-free Full-U training; receives membership indices, not outcomes."""
+    """Fit K/U discrimination in place and return scores plus training metadata.
+
+    Tokens have shape (N, H+1, F) and use graph-wide node IDs. K and U
+    are disjoint membership sets; their anomaly outcomes are not required.
+    Scores follow score_indices (U by default), with larger logits ranking
+    nodes as more anomalous. The optional callback runs after each update.
+    """
     return _train_model(
         model,
         tokens,
@@ -156,6 +162,8 @@ def _train_model(
     model = model.to(device)
     projector_parameters = [p for p in model.projector.parameters() if p.requires_grad]
     reader_parameters = [p for p in model.reader.parameters() if p.requires_grad]
+    # Separate learning rates let the paper's projector update more slowly
+    # than its reader on selected experimental profiles.
     optimizer = torch.optim.AdamW(
         [
             {

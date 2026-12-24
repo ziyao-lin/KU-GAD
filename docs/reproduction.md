@@ -1,12 +1,14 @@
-# Reproducing KU-GAD
+# KU-GAD Reproduction Guide
 
 [Home](../README.md) · [Datasets](datasets.md) · [Extend KU-GAD](#extending-ku-gad)
 
 Follow the [experiment index](#3-paper-to-code-index) to find commands for
-the [paper](https://arxiv.org/abs/2612.36355). The guide also covers installation,
-data preparation, output formats and [reproduction notes](#reproduction-notes).
+the [paper](https://arxiv.org/abs/2612.36355). The workflow covers environment setup,
+data preparation, experiment execution, output formats and [reproduction notes](#reproduction-notes).
 
-## 1. Install and check
+<a id="1-install-and-check"></a>
+
+## 1. Set up the environment
 
 The [quick start](../README.md#quick-start) uses Conda and
 [environment.yml](../environment.yml), which installs Python 3.12 and the
@@ -45,7 +47,7 @@ python -m unittest discover -s tests -v
 
 The Photo example runs a real paper split on CPU and automatically acquires
 the benchmark from its distributor. It writes a Markdown report and CSVs.
-For an offline installation check with a generated graph, use
+For an offline smoke test with a generated graph, use
 `python main.py --dataset synthetic`.
 
 Use `--device cuda:0` for GPU experiments. A paper benchmark uses five

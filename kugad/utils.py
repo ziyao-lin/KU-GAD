@@ -46,6 +46,7 @@ def checked_node_indices(
 
 
 def module_state_sha256(model: nn.Module) -> str:
+    """Fingerprint model state for transient Oracle pairing checks."""
     digest = hashlib.sha256()
     for name, tensor in sorted(model.state_dict().items()):
         value = tensor.detach().cpu().contiguous()
@@ -57,6 +58,7 @@ def module_state_sha256(model: nn.Module) -> str:
 
 
 def set_seed(seed: int, torch_threads: int = 1) -> None:
+    """Set Python, NumPy and PyTorch RNGs and the requested CPU thread count."""
     random.seed(int(seed))
     np.random.seed(int(seed))
     torch.manual_seed(int(seed))

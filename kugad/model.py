@@ -67,6 +67,7 @@ class ResidualMLPProjector(nn.Module):
             self.second.append(layers[2])
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Project (batch, active_hops, F) to (batch, active_hops, output_dim)."""
         if tokens.ndim != 3 or int(tokens.shape[1]) != len(self.active_hops):
             raise ValueError("residual projector token shape mismatch")
         return torch.stack(
@@ -81,6 +82,7 @@ class ResidualMLPProjector(nn.Module):
 
 @dataclass(frozen=True)
 class TransformerConfig:
+    """Width, depth and hop capacity of the paper's sequence reader."""
     d_model: int = 64
     layers: int = 2
     heads: int = 4
@@ -145,6 +147,7 @@ class HopTransformer(nn.Module):
         self.head = nn.Linear(int(config.d_model), 1)
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Read (batch, active_hops, input_dim) and return one logit per node."""
         if tokens.ndim != 3 or int(tokens.shape[1]) != self.token_count:
             raise ValueError("Transformer token shape mismatch")
         values = self.input_adapter(tokens)
@@ -172,6 +175,7 @@ class MeanAggregationReader(nn.Module):
         self.head = nn.Linear(input_dim, 1)
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Mean-pool the projected hops before the scalar linear head."""
         if tokens.ndim != 3 or tokens.shape[1] != self.token_count:
             raise ValueError("mean reader token shape mismatch")
         return self.head(tokens.mean(dim=1)).squeeze(-1)
@@ -190,9 +194,11 @@ class KUGAD(nn.Module):
         self.reader = reader
 
     def project(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Return projected hop tokens for representation-level experiments."""
         return self.projector(tokens)
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Compose projector and reader; return logits in the input node order."""
         return self.reader(self.project(tokens))
 
 

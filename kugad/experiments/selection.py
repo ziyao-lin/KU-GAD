@@ -30,6 +30,7 @@ FOLD_COUNT = 5
 
 @dataclass(frozen=True)
 class MembershipData:
+    """One graph split stripped of outcome labels before configuration selection."""
     features: np.ndarray
     adjacency: sparse.spmatrix
     known: np.ndarray
@@ -39,6 +40,7 @@ class MembershipData:
 
 @dataclass(frozen=True)
 class SelectorProfile:
+    """Optimization settings used during depth or checkpoint selection."""
     optimizer_steps: int
     batch_size: int = 4096
     learning_rate: float = 3e-4
@@ -63,6 +65,7 @@ HOP_PROFILES = {
 
 @dataclass(frozen=True)
 class MembershipFold:
+    """Disjoint fitting and validation subsets of K and U membership."""
     known_fit: np.ndarray
     known_val: np.ndarray
     unlabeled_fit: np.ndarray
@@ -139,6 +142,7 @@ def _fit(
     device: str,
     checkpoints: tuple[int, ...],
 ) -> dict[int, float]:
+    """Fit one fold from scratch and evaluate the requested checkpoints on held-out membership."""
     model = build_model(
         tokens.shape[2], tokens.shape[1], profile.projector_dimension, data.seed
     )
@@ -299,6 +303,7 @@ def _membership_splits(dataset: str, data_root: Path, config):
 def run_selector(
     dataset: str, data_root: Path, device: str, stage: str, max_hop: int | None
 ):
+    """Run Appendix D's depth selection, checkpoint selection, or both in sequence."""
     from ..benchmark import load_paper_config
     from ..datasets import prepare_dataset
 

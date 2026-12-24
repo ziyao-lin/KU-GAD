@@ -62,6 +62,7 @@ class OuterFoldOutcomeFirewall:
         self._unsealed = False
 
     def training_labels(self) -> np.ndarray:
+        """Expose outcome labels only for U_train; mask all other nodes with -1."""
         if self._receipt is not None or self._unsealed:
             raise RuntimeError("training labels requested after artifact freeze")
         loaded = np.asarray(self._loader(), dtype=np.int64).reshape(-1)
@@ -75,11 +76,13 @@ class OuterFoldOutcomeFirewall:
         return masked
 
     def freeze(self, receipt: object) -> None:
+        """Record the receipt linking frozen scores to held-out evaluation."""
         if self._receipt is not None or receipt is None:
             raise RuntimeError("outer-fold firewall freeze is invalid")
         self._receipt = receipt
 
     def unseal(self, receipt: object) -> np.ndarray:
+        """Expose evaluation outcomes once, after the matching score freeze."""
         if self._receipt is None or self._receipt is not receipt or self._unsealed:
             raise RuntimeError("outer-fold outcome unseal receipt mismatch")
         loaded = np.asarray(self._loader(), dtype=np.int64).reshape(-1)
@@ -90,12 +93,14 @@ class OuterFoldOutcomeFirewall:
 
 
 def dose_slug(value: Optional[float]) -> str:
+    """Use a stable identifier for a target mixture fraction or the observed baseline."""
     if value is None:
         return "pi_train"
     return ("%.2f" % float(value)).replace(".", "p")
 
 
 def arm_specs(full_u: bool = False) -> List[Dict[str, Any]]:
+    """Enumerate baseline, aligned mixture doses and strict shuffle controls."""
     rows: List[Dict[str, Any]] = [
         {
             "arm_id": "pi_train__aligned",
@@ -136,6 +141,7 @@ def hash_order(nodes: Sequence[int], namespace: str, *parts: Any) -> np.ndarray:
 def stable_score_bins(
     nodes: Sequence[int], scores: Sequence[float], count: int = SCORE_BIN_COUNT
 ) -> List[np.ndarray]:
+    """Return equal-count positional bins ordered by score, with node ID breaking ties."""
     node_values = np.asarray(nodes, dtype=np.int64).reshape(-1)
     score_values = np.asarray(scores, dtype=np.float64).reshape(-1)
     if len(node_values) != len(score_values) or not len(node_values):
@@ -160,6 +166,12 @@ def effective_mixture_weights(
     split_seed: int,
     outer_fold: int,
 ) -> Tuple[np.ndarray, Dict[str, Any]]:
+    """Return graph-indexed, mean-one U_train weights and intervention statistics.
+
+    Aligned weighting changes the effective anomaly prevalence without changing
+    the sampled population. Shuffle controls preserve the multiset of weights
+    while removing or reducing alignment with outcome labels.
+    """
     outcome = np.asarray(labels, dtype=np.int64).reshape(-1)
     nodes = np.asarray(train_u, dtype=np.int64).reshape(-1)
     if not len(nodes) or len(np.unique(nodes)) != len(nodes):
@@ -175,6 +187,8 @@ def effective_mixture_weights(
     target = pi_train if target_pi is None else float(target_pi)
     if target < pi_train - 1e-15 or target > 1.0:
         raise ValueError("target effective anomaly fraction is outside the protocol")
+    # Change the effective mixture by weighting the U loss; the sampled nodes
+    # and the population mean of the weights stay fixed.
     w_a = float(target / pi_train)
     w_n = float((1.0 - target) / (1.0 - pi_train))
     aligned = np.where(node_labels == 1, w_a, w_n).astype(np.float64)
@@ -196,6 +210,7 @@ def effective_mixture_weights(
         assigned = np.empty_like(aligned)
         assigned[order] = np.sort(aligned)
     elif mode == "score_conditioned_shuffle":
+        # Preserve the weight multiset within each frozen C0 score bin.
         if frozen_c0_scores is None:
             raise ValueError("score-conditioned shuffle requires frozen C0 scores")
         old_scores = np.asarray(frozen_c0_scores, dtype=np.float64).reshape(-1)
@@ -256,6 +271,7 @@ def effective_mixture_weights(
 
 
 def flatten_qh(tokens: np.ndarray) -> np.ndarray:
+    """Flatten canonical hop tokens and divide by sqrt(H+1) for the fixed reader."""
     values = np.asarray(tokens, dtype=np.float32)
     if values.ndim != 3 or values.shape[1] < 1:
         raise ValueError("canonical Q_H tokens must have shape [N,H+1,F]")
@@ -269,6 +285,7 @@ def _numpy_linear_reader_objective_gradient(
     train_weights: np.ndarray,
     l2: float = READER_L2,
 ) -> Tuple[float, np.ndarray]:
+    """Evaluate the weighted balanced logistic objective and analytic gradient."""
     theta = np.asarray(parameters, dtype=np.float64)
     beta, intercept = theta[:-1], float(theta[-1])
     weights = np.asarray(train_weights, dtype=np.float64)
@@ -307,6 +324,7 @@ def _cuda_linear_reader_objective_gradient(
     train_weights: torch.Tensor,
     l2: float = READER_L2,
 ) -> Tuple[float, np.ndarray]:
+    """Evaluate the same objective and gradient on CUDA in float64."""
     theta = torch.as_tensor(
         np.asarray(parameters, dtype=np.float64),
         dtype=torch.float64,
@@ -384,6 +402,11 @@ class PreparedLinearReader:
         node_weights: Sequence[float],
         l2: float = READER_L2,
     ) -> Tuple[np.ndarray, Dict[str, Any]]:
+        """Fit the L2-regularized linear reader from zero using L-BFGS-B.
+
+        The fixed token matrices and node order are reused across doses; only
+        the U-side loss weights change. Return scores in score_idx order.
+        """
         weights = np.asarray(node_weights, dtype=np.float64)[self.train_idx]
         if self.device.type == "cuda":
             train_weights = torch.as_tensor(
@@ -456,6 +479,7 @@ class PreparedLinearReader:
 
 
 def binary_metrics(labels: Sequence[int], scores: Sequence[float]) -> Dict[str, Any]:
+    """Compute Oracle ROC-AUC, stepwise AP and standardized partial ROC-AUC."""
     outcome = np.asarray(labels, dtype=np.int64)
     values = np.asarray(scores, dtype=np.float64)
     if len(outcome) != len(values) or not len(values) or not np.isfinite(values).all():
@@ -472,6 +496,7 @@ def binary_metrics(labels: Sequence[int], scores: Sequence[float]) -> Dict[str, 
 def difficulty_tertiles(
     labels: Sequence[int], scores: Sequence[float], nodes: Sequence[int]
 ) -> np.ndarray:
+    """Group anomalies by increasing baseline score; leave normal assignments empty."""
     outcome = np.asarray(labels, dtype=np.int64)
     values = np.asarray(scores, dtype=np.float64)
     node_values = np.asarray(nodes, dtype=np.int64)
@@ -488,6 +513,7 @@ def difficulty_tertiles(
 def _tpr_at_normal_fpr(
     anomaly_scores: np.ndarray, normal_scores: np.ndarray, fpr: float
 ) -> float:
+    """Compute strict-threshold TPR using the corresponding normal-score quantile."""
     order = np.sort(np.asarray(normal_scores, dtype=np.float64))
     rank = int(math.ceil((len(order) + 1) * (1.0 - float(fpr))))
     threshold = math.inf if rank > len(order) else float(order[rank - 1])
@@ -499,6 +525,7 @@ def difficulty_metrics(
     scores: Sequence[float],
     assignments: Sequence[str],
 ) -> Dict[str, Any]:
+    """Compare each anomaly difficulty group with the common normal population."""
     outcome = np.asarray(labels, dtype=np.int64)
     values = np.asarray(scores, dtype=np.float64)
     groups = np.asarray(assignments)

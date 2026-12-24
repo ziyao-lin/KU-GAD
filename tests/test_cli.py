@@ -20,7 +20,7 @@ class CommandLineTests(unittest.TestCase):
             with redirect_stdout(StringIO()):
                 main(["--dataset", "synthetic", "--out", str(out)])
             report = (out / "report.md").read_text()
-            self.assertIn("Synthetic installation example", report)
+            self.assertIn("Synthetic smoke test", report)
             self.assertTrue((out / "summary.csv").exists())
             self.assertTrue((out / "runs.csv").exists())
             self.assertFalse((out / "result.json").exists())

@@ -24,7 +24,7 @@ Ziyao Lin<sup>1</sup> · Gaichao Li<sup>1</sup> · Jinsong Chen<sup>2,&#42;</sup
 
 ### 总体分布视角
 
-令 $p_N$、$p_A$ 与 $p_U$ 分别表示正常、异常及未标注节点的密度，异常比例为 $0<\pi_A<1$。在固定图表示空间且正常参考具有代表性的条件下，总体最优平衡判别分数为
+令 $p_N, p_A, p_U$ 分别表示正常、异常及未标注节点的密度，异常比例为 $0<\pi_A<1$。在固定图表示空间且正常参考具有代表性的条件下，总体最优平衡判别分数为
 
 $$
 s^*(z)=\log\frac{p_U(z)}{p_N(z)}
@@ -74,11 +74,11 @@ python main.py --dataset photo --seed 0
 
 首次运行会从[基准数据提供者](docs/datasets.md)自动下载 Photo（约 17 MiB），在 CPU 上使用论文配置完成一个 split 的训练，在 `results/` 下生成 Markdown 报告及 CSV 结果。
 
-添加 `--device cuda:0` 可使用 GPU，省略 `--seed 0` 则运行论文的全部五个 split。其他安装方式见[环境指南](docs/reproduction.md#1-install-and-check)。
+添加 `--device cuda:0` 可使用 GPU，省略 `--seed 0` 则运行论文的全部五个 split。完整的实验流程及其他环境配置方式见[复现指南](docs/reproduction.md)。
 
 ## 实验复现
 
-KU-GAD 的全部实验统一通过 `main.py` 运行。[论文实验复现指南](docs/reproduction.md#3-paper-to-code-index)逐一对应主表、消融实验、敏感性分析、配置选择与 Oracle 控制实验。
+KU-GAD 的全部实验统一通过 `main.py` 运行。[论文实验复现指南](docs/reproduction.md)逐一对应主表、消融实验、敏感性分析、配置选择与 Oracle 控制实验。
 
 - [数据集](docs/datasets.md)：数据获取、格式与授权。
 - [扩展 KU-GAD](docs/reproduction.md#extending-ku-gad)：自定义配置与可复用模块。

@@ -5,6 +5,7 @@ from collections import defaultdict
 
 
 def plot_results(directories, destination):
+    """Plot completed sensitivity CSVs, keeping partial runs visibly identified."""
     try:
         import matplotlib
 

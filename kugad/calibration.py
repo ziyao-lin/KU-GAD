@@ -53,10 +53,11 @@ def build_hop_tokens(
 ) -> np.ndarray:
     """Return tokens of shape (num_nodes, max_hop + 1, num_features).
 
-    Features and adjacency can come from any graph loader. Reference indices
-    identify verified normal nodes. Hop zero is the calibrated input response, and later hops apply
-    propagation followed by reference calibration. The two switches allow
-    independent calibration ablations.
+    Features have shape (N, F), adjacency has shape (N, N), and reference
+    indices identify verified normal nodes. Hop zero is the input response.
+    Later hops propagate the input response and calibrate each hop separately
+    against those same normal nodes. The two switches control input and
+    nonzero-hop calibration independently.
     """
     max_hop = checked_integer(max_hop, "max_hop")
     if type(input_standardization) is not bool or type(hop_standardization) is not bool:
@@ -90,6 +91,7 @@ def build_hop_tokens(
         if not np.isfinite(calibrated).all():
             raise RuntimeError("hop calibration produced non-finite values")
         hop_tokens[:, hop, :] = calibrated
+        # Continue from the response before hop-specific calibration, not the stored token.
         if hop < max_hop:
             assert operator is not None
             propagated_features = operator.dot(propagated_features).astype(

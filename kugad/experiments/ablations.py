@@ -68,7 +68,12 @@ def run_variant(
     permutation_index: int | None = None,
     bias_plan: ReferenceBiasPlan | None = None,
 ) -> dict:
-    """Apply one intervention without reselecting hyperparameters."""
+    """Apply one paper intervention while retaining the remaining profile.
+
+    Budget and reference-bias controls change K/U; their evaluation subsets
+    stay fixed across variants. Architecture controls change only the named
+    component, so that differences can be attributed to the intervention.
+    """
     if experiment not in VARIANTS or variant not in VARIANTS[experiment]:
         raise ValueError("unsupported experiment arm; consult docs/reproduction.md")
     if graph.dataset == "dgraph":
@@ -106,12 +111,14 @@ def run_variant(
     elif variant == "simple-aggregation":
         reader_family = "mean"
     elif variant == "terminal-hop":
+        # Preserve the real hop index for its projector and positional embedding.
         active_hops = (config.max_hop,)
     elif variant == "no-cls":
         use_cls = False
     elif variant == "no-hop-embedding":
         use_hop_embedding = False
     elif experiment == "budget":
+        # Every budget is evaluated on the original U15, even though training U changes.
         evaluation_indices = graph.unlabeled_indices
         rate = int(variant) / 100
         graph = budget_graph(graph, rate)

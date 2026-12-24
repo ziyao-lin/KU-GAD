@@ -39,6 +39,7 @@ LAYERS = ("fixed-reader", "end-to-end", "full-u")
 
 @dataclass(frozen=True)
 class OracleProfile:
+    """Table 8 optimization settings, independent of the main benchmark profile."""
     max_hop: int
     batch_size: int
     optimizer_steps: int
@@ -59,6 +60,7 @@ PROFILES = {
 
 
 def outer_folds(unlabeled: np.ndarray, dataset: str, seed: int):
+    """Partition U into five deterministic outer folds without reading outcomes."""
     nodes = np.asarray(unlabeled, dtype=np.int64)
     if len(nodes) < 5 or len(np.unique(nodes)) != len(nodes):
         raise ValueError("five-fold partition requires at least five unique nodes")
@@ -90,6 +92,7 @@ def _fixed_solver_settings(device):
 def _fit_neural_reader(
     tokens, known, train_u, score_idx, profile, steps, device, weights=None
 ):
+    """Fit a paired neural arm with the same initialization and sampling seeds."""
     model = build_model(
         tokens.shape[2], tokens.shape[1], profile.projector_dimension, seed=0
     )
@@ -114,6 +117,7 @@ def _fit_neural_reader(
 
 
 def _arm_weights(arm, masked, train_u, c0, dataset, seed, fold):
+    """Use exact unit weights for C0 or construct a fold-local mixture intervention."""
     if arm["baseline"]:
         weights = np.ones(len(masked), dtype=np.float64)
         weights.setflags(write=False)
@@ -127,6 +131,7 @@ def _arm_weights(arm, masked, train_u, c0, dataset, seed, fold):
 
 
 def _check_pairing(records):
+    """Ensure neural interventions share initialization and sampling order."""
     checks = {
         "same_initialization": len({record["_initial_state"] for record in records})
         == 1,
@@ -148,6 +153,7 @@ def _freeze_and_unseal(scores, firewall):
 
 
 def _evaluate_population(labels, nodes, scores, c0=None, proxy=None):
+    """Evaluate aligned score arrays, optionally stratifying by difficulty."""
     outcome = labels[nodes]
     result = {
         "count": len(nodes),
@@ -182,6 +188,12 @@ def run_oracle_split(
     diagnostic_steps=None,
     aligned_only=False,
 ):
+    """Run Table 8 controls for one split using a regenerated out-of-fold C0.
+
+    Fixed-reader and end-to-end arms fit on U_train and predict the held-out
+    fold. Pool their predictions before evaluation; Full-U instead fits and
+    scores the same U as an outcome-aware diagnostic.
+    """
     steps = (
         profile.optimizer_steps
         if diagnostic_steps is None
@@ -407,6 +419,7 @@ def run_oracle(
     diagnostic_steps=None,
     aligned_only=False,
 ):
+    """Run Table 8 splits, using common cross-seed U for the strict comparisons."""
     if dataset not in PROFILES:
         raise ValueError(
             "Table 8 Oracle supports Amazon, Photo, Elliptic, T-Finance"
