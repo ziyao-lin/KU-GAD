@@ -1,0 +1,86 @@
+{
+  "amazon": {
+    "file_name": "Amazon.mat",
+    "size": 107799064,
+    "profile": [
+      11944,
+      8796784,
+      25
+    ],
+    "provider": "GGAD",
+    "url": "https://drive.google.com/file/d/1V0BObRFPsR7aNa9mO7pW0I7EBOIKW2Zv/view",
+    "distributed_file": "Amazon.mat"
+  },
+  "photo": {
+    "file_name": "photo.mat",
+    "size": 17842928,
+    "profile": [
+      7535,
+      238163,
+      745
+    ],
+    "provider": "RHO",
+    "url": "https://drive.google.com/file/d/1FYukz12GSjNwVonCIDbKiuQH8x32WdZD/view",
+    "distributed_file": "photo.mat"
+  },
+  "elliptic": {
+    "file_name": "elliptic.mat",
+    "size": 36906872,
+    "profile": [
+      46564,
+      73248,
+      93
+    ],
+    "provider": "RHO",
+    "url": "https://drive.google.com/file/d/1XB-MoxmxtDj4OjwEp2UPBD4CIEHn_NFO/view",
+    "distributed_file": "elliptic.mat"
+  },
+  "t_finance": {
+    "file_name": "t_finance.mat",
+    "size": 344756224,
+    "profile": [
+      39357,
+      42445086,
+      10
+    ],
+    "provider": "GGAD",
+    "url": "https://drive.google.com/file/d/1gp-KrKcxYVUEQtQy_LpPN6kJv8aiGSp6/view",
+    "distributed_file": "t_finance.mat"
+  },
+  "tolokers": {
+    "file_name": "tolokers.mat",
+    "size": 4763768,
+    "profile": [
+      11758,
+      530758,
+      8
+    ],
+    "provider": "AnomalyGFM",
+    "url": "https://drive.google.com/file/d/1X_3qm4JC0cODHRK5gDAKdqidqQbHKDW4/view",
+    "distributed_file": "tolokers_svd.mat"
+  },
+  "questions": {
+    "file_name": "questions.mat",
+    "size": 3772568,
+    "profile": [
+      48921,
+      202461,
+      8
+    ],
+    "provider": "AnomalyGFM",
+    "url": "https://drive.google.com/file/d/1AkTbn7iCTt7giy6YWoHApWRcoqZSowpE/view",
+    "distributed_file": "questions_svd.mat"
+  },
+  "dgraph": {
+    "file_name": "dgraphfin.npz",
+    "size": 680317982,
+    "profile": [
+      3700550,
+      4300999,
+      17
+    ],
+    "provider": "DGraph-Fin",
+    "url": "https://dgraph.xinye.com/dataset",
+    "distributed_file": "dgraphfin.npz"
+  }
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kugad"
+version = "1.0.0"
+description = "Known-unlabeled graph anomaly detection"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26,<2",
+    "scipy>=1.11,<2",
+    "scikit-learn>=1.3,<2",
+    "torch>=2.4,<3",
+    "gdown>=5.2,<6",
+    "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8,<3.10"]
+
+[project.urls]
+Repository = "https://github.com/ziyao-lin/KU-GAD"
+Paper = "https://arxiv.org/abs/2612.36355"
+
+[tool.setuptools.packages.find]
+include = ["kugad", "kugad.*"]
+
+[tool.setuptools.package-data]
+kugad = ["dataset_sources.json"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"

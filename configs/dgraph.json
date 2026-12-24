@@ -1,0 +1,16 @@
+{
+  "dataset": "dgraph",
+  "candidate_rate": 0.15,
+  "max_hop": 5,
+  "projector_dimension": 32,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "batch_size": 4096,
+  "encode_batch_size": 8192,
+  "optimizer_steps": 4096,
+  "seed_axes": "all_equal",
+  "graph_mode": "directed",
+  "metric": "trapezoidal_auprc",
+  "input_standardization": true,
+  "hop_standardization": true
+}

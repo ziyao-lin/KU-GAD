@@ -1,64 +1,70 @@
-<h1 align="center">KU-GAD</h1>
+<div align="center">
 
-<p align="center"><strong>Rethinking Semi-Supervised Graph Anomaly Detection<br>with Known–Unlabeled Discrimination</strong></p>
+# KU-GAD
 
-<p align="center">
-  Ziyao Lin · Gaichao Li · Jinsong Chen · Kun He
-</p>
-<p align="center">
-  Huazhong University of Science and Technology · Central China Normal University<br>
-  <strong>Accepted at ICLR 2027</strong>
-</p>
-<p align="center">
-  <a href="https://github.com/ziyao-lin/KU-GAD/stargazers"><img src="https://img.shields.io/github/stars/ziyao-lin/KU-GAD?style=flat&logo=github" alt="GitHub stars"></a>
-  <a href="https://github.com/ziyao-lin/KU-GAD/forks"><img src="https://img.shields.io/github/forks/ziyao-lin/KU-GAD?style=flat&logo=github" alt="GitHub forks"></a>
-  <a href="https://arxiv.org/abs/2612.36355"><img src="https://img.shields.io/badge/arXiv-2612.36355-b31b1b.svg?logo=arxiv" alt="arXiv:2612.36355"></a>
-  <img src="https://img.shields.io/badge/ICLR-2027-6754B3" alt="ICLR 2027">
-  <img src="https://img.shields.io/badge/Code-in%20preparation-blue" alt="Code in preparation">
-</p>
-<p align="center">
-  <a href="https://arxiv.org/abs/2612.36355">Paper</a> · <a href="https://arxiv.org/pdf/2612.36355">PDF</a>
-  &nbsp; | &nbsp;
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
-  &nbsp; | &nbsp;
-  <a href="#overview">Overview</a> · <a href="#results">Results</a> · <a href="#citation">Citation</a>
-</p>
+**Rethinking Semi-Supervised Graph Anomaly Detection with Known–Unlabeled Discrimination**
+
+Ziyao Lin<sup>1</sup> · Gaichao Li<sup>1</sup> · Jinsong Chen<sup>2,&#42;</sup> · Kun He<sup>1,&#42;</sup>
+
+<sup>1</sup> Huazhong University of Science and Technology · <sup>2</sup> Central China Normal University
+
+<sub><sup>&#42;</sup> Corresponding authors</sub>
+
+**ICLR 2027**
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.36355-b31b1b?style=flat)](https://arxiv.org/abs/2612.36355)
+[![GitHub stars](https://img.shields.io/github/stars/ziyao-lin/KU-GAD?style=flat)](https://github.com/ziyao-lin/KU-GAD/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat)](LICENSE)
+
+[Paper](https://arxiv.org/abs/2612.36355) · [PDF](https://arxiv.org/pdf/2612.36355) · [Quick start](#quick-start) · [Experiments](docs/reproduction.md) · [简体中文](README.zh-CN.md)
+
+</div>
 
 ---
 
-This is the official repository for **KU-GAD**. The paper has been accepted at the International Conference on Learning Representations (ICLR 2027). The [preprint](https://arxiv.org/abs/2612.36355) is now available on arXiv. The reproducible implementation and experimental configurations are being prepared for public release.
+## Learning what is abnormal from what is known to be normal
 
-## Overview
+Imagine a financial network that contains millions of transactions. A small
+number of participants have been verified as trustworthy, but the remaining
+participants are unlabeled. How can we identify suspicious behavior without
+examples of fraud?
 
-In semi-supervised graph anomaly detection, we often have only a small set of verified normal nodes and a large unlabeled population. Can the unlabeled population itself provide direct supervision for anomaly detection, without synthesizing anomalies?
+KU-GAD asks whether the **unlabeled population itself** can provide a useful
+supervision signal. Rather than inventing negative examples or estimating
+the proportion of anomalies, it learns to distinguish verified normal nodes
+from the observed unlabeled population.
 
-KU-GAD revisits the problem from a distributional perspective. The unlabeled population is a mixture of normal and anomalous nodes. Under a fixed representation and representative known-normal sampling, the population-optimal balanced known–unlabeled discriminator preserves the ordering induced by the anomaly-to-normal likelihood ratio.
+### The idea
 
-$$
-p_U=(1-\pi_A)p_N+\pi_Ap_A,\qquad
-s^*(z)=\log\frac{p_U(z)}{p_N(z)}
-=\log\left(1-\pi_A+\pi_A\frac{p_A(z)}{p_N(z)}\right).
-$$
+Under a fixed representation and representative normal sampling, the optimal
+known–unlabeled discriminator preserves the ordering of the anomaly-to-normal
+likelihood ratio. This observation motivates a simple graph detector with
+three complementary components.
 
-For a positive anomaly proportion and where the density ratios are defined, the last expression is strictly increasing in the anomaly-to-normal likelihood ratio. This motivates learning anomaly rankings directly from known-normal and unlabeled nodes.
+![KU-GAD framework: known-normal reference, normal-calibrated graph responses, hop-sequence Transformer and known–unlabeled discrimination.](assets/framework.png)
 
-<p align="center">
-  <img src="assets/figure1.png" alt="Figure 1. Overview of the KU-GAD framework" width="100%">
-</p>
-<p align="center"><em>Figure 1. KU-GAD framework: normal-calibrated responses, hop-sequence reader, and known–unlabeled objective.</em></p>
+- **Calibrate against normality.** Use verified normal nodes as the statistical
+  reference for graph responses.
+- **Look across graph scales.** Capture different neighborhood contexts with
+  multi-hop propagation and a Transformer over the hop sequence.
+- **Learn from observed data.** Optimize known-normal versus unlabeled
+  membership without synthetic anomalies or a predefined anomaly proportion.
 
-The framework comprises three main components:
-
-- **Normal-calibrated responses.** Use the known-normal set as a statistical reference to calibrate node responses across propagation scales.
-- **Hop-sequence reader.** A residual projector and graph Transformer adaptively combine evidence from multiple graph hops.
-- **Known–unlabeled objective.** Directly discriminate verified normal nodes from unlabeled nodes, without synthetic anomalies or an estimate of the anomaly prevalence.
+The representation and reference quality matter: the theory is conditional,
+not a guarantee for every graph or every labeled subset. The paper studies
+both the benefits and limitations empirically.
 
 ## Results
 
-KU-GAD is evaluated on seven graph anomaly detection benchmarks. In the paper's main comparison, it achieves the highest reported AUROC and AUPRC among the compared methods on five of the six primary datasets.
+KU-GAD is evaluated on seven benchmarks spanning fraud, financial networks,
+recommendation and heterophilous graphs. In five of the six primary datasets,
+it achieves the highest reported AUROC and AUPRC among the compared methods.
+AUPRC is particularly informative when anomalies are rare: compared with the
+best prior values in Table 1, KU-GAD improves AUPRC by **44.98**, **25.96**,
+and **22.07 percentage points** on Photo, Elliptic and T-Finance.
 
 | Dataset | AUROC ↑ | AUPRC ↑ |
-|:---|---:|---:|
+|:--|--:|--:|
 | Amazon | 90.46 | 73.93 |
 | Photo | 94.92 | 80.59 |
 | Elliptic | 90.68 | 76.91 |
@@ -67,20 +73,94 @@ KU-GAD is evaluated on seven graph anomaly detection benchmarks. In the paper's 
 | Questions | 58.43 | 5.45 |
 | DGraph | 74.77 | 3.41 |
 
-Values are percentages from Table 1 of the manuscript. The paper's baseline comparisons use reported results under the respective protocols; DGraph follows a distinct published evaluation protocol. Amazon is the exception among the six primary datasets.
+<sub>Paper Table 1, percentages. DGraph follows its own evaluation protocol. These are paper-reported results, not a new independent benchmark replay.</sub>
 
-## Availability
+## Start here
 
-- **Paper:** [arXiv:2612.36355](https://arxiv.org/abs/2612.36355) · [PDF](https://arxiv.org/pdf/2612.36355).
-- **2026-12-23:** arXiv v1 publicly available.
-- **Code and configurations:** in preparation for public release.
-- **Reproduction:** environment, dataset preparation, and evaluation instructions will accompany the implementation.
+| I want to… | Where to go |
+|:--|:--|
+| Understand the research | [Read the paper](https://arxiv.org/abs/2612.36355) |
+| Run the code for the first time | [Quick start](#quick-start) |
+| Reproduce a table, figure, or ablation from the paper | [Reproduction guide](docs/reproduction.md) |
+| Obtain the benchmark datasets | [Data guide](docs/datasets.md) |
+| Use KU-GAD on my graph or extend its architecture | [Python API](docs/api.md) |
+| Work with an AI coding assistant | [Repository guide for agents](AGENTS.md) |
 
-If you find this work relevant, a star can help you follow future releases.
+## Quick start
+
+Python 3.10–3.12 and PyTorch. No DGL, PyG, or experiment-tracking service
+is required. The following commands use Linux CPU wheels; for CUDA or
+other platforms see the [environment guide](docs/reproduction.md#1-install-and-check).
+
+```bash
+git clone https://github.com/ziyao-lin/KU-GAD.git
+cd KU-GAD
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.4.1+cpu --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e . -c requirements.txt
+python main.py --dataset synthetic
+```
+
+The synthetic example runs without downloading any dataset.
+
+### Reproduce a real experiment
+
+```bash
+python main.py --dataset photo --prepare-only
+python main.py --dataset photo --device cuda:0
+python main.py --dataset photo --experiment ablation --device cuda:0
+```
+
+All experiments use **one entry point**, `main.py`. Benchmark runs default
+to five paper splits; add `--seed 0` for one split. Use `--help` to see
+available parameters. Data are cached under `dataset/` when available from
+the named public research distribution; Elliptic and DGraph require manual
+acquisition and upstream conditions. See the [data guide](docs/datasets.md).
+
+Each completed run displays a summary and produces a readable
+Markdown report and CSV tables under `results/`. Interactive runs also show progress bars. Add `--json` if you need
+the full structured result and scientific audits.
+
+**For the complete paper experiment index, exact commands, result
+interpretation and example curves, visit [the reproduction guide](docs/reproduction.md).**
+
+## Explore and extend KU-GAD
+
+```text
+main.py             # Single command-line entry point
+kugad/
+  cli.py            # Experiment command routing
+  calibration.py    # Normal-reference statistics and graph propagation
+  model.py          # Projector and hop-sequence Transformer
+  training.py       # Known/unlabeled optimization
+  data.py           # Graph loading and membership
+  reporting.py      # Markdown and CSV results
+  experiments/      # Configuration selection, ablations, sensitivity, Oracle
+configs/            # Frozen paper configurations
+dataset/            # Local data cache, not distributed
+docs/               # Reproduction, dataset sources, Python API
+tests/              # CPU regression tests
+```
+
+The [Python API](docs/api.md) can score your own graph without loading any
+benchmark file. Replace a projector or reader, change the graph responses,
+or use your own normal reference; keep evaluation outcomes separate from
+ordinary training and configuration selection.
+
+## Reproducibility
+
+All seven benchmarks and the paper's supporting experiments were run using
+the released protocol. Exact numerical replay is not guaranteed across
+software and hardware; some ablation directions changed in the replay.
+Five datasets were independently acquired; Elliptic and DGraph require
+authorized manual acquisition. See the [verification status](docs/reproduction.md#verification-status)
+for scope and limitations. Feedback and extensions are welcome through
+[GitHub Issues](https://github.com/ziyao-lin/KU-GAD/issues).
 
 ## Citation
 
-If KU-GAD is useful in your research, please cite the available arXiv preprint. It was accepted at ICLR 2027; the proceedings citation will be updated when official publication metadata becomes available.
+If you find KU-GAD useful in your research, please cite:
 
 ```bibtex
 @misc{lin2026kugad,
@@ -90,7 +170,8 @@ If KU-GAD is useful in your research, please cite the available arXiv preprint. 
   eprint        = {2612.36355},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2612.36355},
   note          = {Accepted at ICLR 2027}
 }
 ```
+
+See [LICENSE](LICENSE) for the code license. Third-party datasets remain subject to their own terms.
