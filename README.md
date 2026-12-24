@@ -12,7 +12,7 @@ Ziyao Lin<sup>1</sup> · Gaichao Li<sup>1</sup> · Jinsong Chen<sup>2,&#42;</sup
 [![GitHub stars](https://img.shields.io/github/stars/ziyao-lin/KU-GAD?style=flat)](https://github.com/ziyao-lin/KU-GAD/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat)](LICENSE)
 
-**[Paper](https://arxiv.org/abs/2612.36355)** · **[Quick start](#quick-start)** · **[Reproduction](docs/reproduction.md)** · [Datasets](docs/datasets.md) · [简体中文](README.zh-CN.md)
+**[Paper](https://arxiv.org/abs/2612.36355)** · **[Project page](https://ziyao-lin.github.io/en/research/ku-gad/)** · **[Quick start](#quick-start)** · **[Reproduction](docs/reproduction.md)** · [Datasets](docs/datasets.md) · [简体中文](README.zh-CN.md)
 
 ## Learning anomaly ranking from the unlabeled population
 

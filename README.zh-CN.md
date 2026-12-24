@@ -12,7 +12,7 @@ Ziyao Lin<sup>1</sup> · Gaichao Li<sup>1</sup> · Jinsong Chen<sup>2,&#42;</sup
 [![GitHub stars](https://img.shields.io/github/stars/ziyao-lin/KU-GAD?style=flat)](https://github.com/ziyao-lin/KU-GAD/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat)](LICENSE)
 
-**[论文](https://arxiv.org/abs/2612.36355)** · **[快速开始](#快速开始)** · **[实验复现](docs/reproduction.md)** · [数据集](docs/datasets.md) · [English](README.md)
+**[论文](https://arxiv.org/abs/2612.36355)** · **[项目主页](https://ziyao-lin.github.io/research/ku-gad/)** · **[快速开始](#快速开始)** · **[实验复现](docs/reproduction.md)** · [数据集](docs/datasets.md) · [English](README.md)
 
 ## 从未标注总体中学习异常排序
 
